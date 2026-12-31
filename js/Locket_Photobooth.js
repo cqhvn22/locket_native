@@ -1,34 +1,6 @@
 // Khung photobooth riêng: nhận request (my_*) -> ghi nhớ; khi máy chủ báo lỗi -> đổi thành kết quả thành công.
 var KEY = "pb_own_last";
-var MULTI = {
-  my_4o_01: 4,
-  my_campha_02: 4,
-  my_hk_02: 4,
-  pb_khung3_christmas1: 3,
-  pb_khung3_christmas2: 3,
-  pb_khung3_christmas3: 3,
-  pb_khung3_da_bao: 3,
-  pb_khung3_daily_us: 3,
-  pb_khung3_google: 3,
-  pb_khung3_hoi_ban_than: 4,
-  pb_khung3_pixel1: 3,
-  pb_khung4_cham_bi: 4,
-  pb_khung4_cham_bi_den: 4,
-  pb_khung4_denim_ripped_2x2: 4,
-  pb_khung4_film: 4,
-  pb_khung4_foto_lush: 4,
-  pb_khung4_happy_birthday: 4,
-  pb_khung4_happy_snap: 4,
-  pb_khung4_koala_may_xanh: 4,
-  pb_khung4_kuromi_no_tim: 4,
-  pb_khung4_likeble: 4,
-  pb_khung4_shin1: 4,
-  pb_khung4_shin2: 4,
-  pb_khung4_shin3: 4,
-  pb_khung4_sky_diary: 4,
-  pb_khung4_smile: 4,
-  pb_khung4_so_cool: 4
-};      // khung nhiều ô: số ảnh cần chụp
+var MULTI = {};      // chỉ giữ khung đơn (1 ảnh)
 var RESET_MS = 120000;           // quá thời gian này giữa 2 lần chụp thì bắt đầu vòng mới
 function b64url(raw) {
   var C = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -41,9 +13,7 @@ function b64url(raw) {
 }
 function hex(n) { var s = ""; while (s.length < n) s += Math.floor(Math.random() * 16).toString(16); return s; }
 function requiredPhotos(id) {
-  // Keep request and response thresholds identical. A 4-cell frame not in
-  // MULTI must still wait for four captures on both sides of the hook.
-  return MULTI[id] || (/^pb_khung4_/.test(id) ? 4 : 1);
+  return MULTI[id] || 1;
 }
 
 if (typeof $response === "undefined") {
@@ -53,11 +23,8 @@ if (typeof $response === "undefined") {
   var d = body.data || {};
   var id = String(d.filter_id || "");
   var val = "";
-  if (/^(?:my_|cmt_|pb_khung[134]_|trend_)[A-Za-z0-9_]+$/.test(id) && d.image_url) {
+  if (/^(?:my_|cmt_|pb_khung1_|trend_)[A-Za-z0-9_]+$/.test(id) && d.image_url) {
     var list = [d.image_url];
-    // Every 4-cell photobooth frame needs four separate capture requests.
-    // Keep the explicit table for special 3/4-photo layouts, but don't let a
-    // newly added pb_khung4_* frame silently fall back to a single photo.
     var n = requiredPhotos(id);
     if (n > 1) {
       var prev = null;
