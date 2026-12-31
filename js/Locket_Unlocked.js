@@ -1102,20 +1102,36 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
   { id: "pb_khung1_tet_dinh_mui_2027", vi: "Tết Đinh Mùi 2027", en: "Year of the Goat 2027", c1: "#B91C1C", c2: "#FACC15" },
   { id: "pb_khung1_tet_2027", vi: "Tết 2027", en: "Tet 2027", c1: "#DC2626", c2: "#FDE047" },
   { id: "pb_khung1_nam_moi_2027", vi: "Chúc Mừng Năm Mới 2027", en: "New Year 2027", c1: "#991B1B", c2: "#F59E0B" },
-  { id: "pb_khung1_happy_new_year_2027", vi: "Happy New Year 2027", en: "Happy New Year 2027", c1: "#1E3A8A", c2: "#FBBF24" }
+  { id: "pb_khung1_happy_new_year_2027", vi: "Happy New Year 2027", en: "Happy New Year 2027", c1: "#1E3A8A", c2: "#FBBF24" },
+  { id: "pb_khung1_canon_g7x", vi: "Canon G7X", en: "Canon G7X", c1: "#191919", c2: "#27232f" },
+  { id: "pb_khung1_apple_music", vi: "Apple Music", en: "Apple Music", c1: "#973a6c", c2: "#27232f" },
+  { id: "pb_khung1_imessage", vi: "Tin nhắn iMessage", en: "iMessage", c1: "#1874de", c2: "#27232f" },
+  { id: "pb_khung1_kodak_film", vi: "Kodak Film", en: "Kodak Film", c1: "#b96b17", c2: "#27232f" },
+  { id: "pb_khung1_windows_xp", vi: "Windows XP", en: "Windows XP", c1: "#1263db", c2: "#27232f" },
+  { id: "pb_khung1_daily_locket", vi: "Daily Locket", en: "Daily Locket", c1: "#97784c", c2: "#27232f" },
+  { id: "pb_khung1_game_boy", vi: "Game Boy", en: "Game Boy", c1: "#905dca", c2: "#27232f" },
+  { id: "pb_khung1_the_doc_than", vi: "Thẻ hội độc thân", en: "Singles Club", c1: "#d6497e", c2: "#27232f" },
+  { id: "pb_khung1_meo_camera", vi: "Mèo camera", en: "Kitten Cam", c1: "#aa6241", c2: "#27232f" },
+  { id: "pb_khung1_kiss_cam", vi: "Kiss Cam", en: "Kiss Cam", c1: "#f53f65", c2: "#27232f" },
+  { id: "pb_khung1_truy_na", vi: "Truy nã", en: "Wanted", c1: "#6f3b21", c2: "#27232f" },
+  { id: "pb_khung1_pin_yeu", vi: "Pin yếu", en: "Low Battery", c1: "#3f5167", c2: "#27232f" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
-        var MY_VER = 3;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
+        var MY_VER = 4;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
         var SEC_VI = "Photobooth & Khung ảnh (beta)", SEC_EN = "Photobooth & Frame (beta)";
 
         var GROUPS = [
             { vi: "Tết & Năm Mới 2027 🧧", en: "Tet & New Year 2027", match: function (id) { return TET_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
+            { vi: "Khung ảnh sáng tạo 📸", en: "Creative Frames", match: function (id) { return CREATIVE_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
+            { vi: "Sticker & Meme 😹", en: "Stickers & Memes", match: function (id) { return STICKER_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "Cư Dân Mạng Nói Gì 💬", en: "What Are People Saying", match: function (id) { return id.indexOf("cmt_") === 0; } },
             { vi: "Tâm Trạng & Cà Khịa 💬", en: "Mood & Sarcasm", match: function (id) { return MOOD_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "Khung Viền Hot Trend 🖼", en: "Hot Trend Frames", match: function (id) { return id.indexOf("pb_khung1") === 0; } },
             { vi: "Trend Hot 🔥", en: "Hot Trends", match: function (id) { return id.indexOf("trend_") === 0; } }
         ];
         var TET_IDS = ["pb_khung1_tet_dinh_mui_2027", "pb_khung1_tet_2027", "pb_khung1_nam_moi_2027", "pb_khung1_happy_new_year_2027"];
+        var CREATIVE_IDS = ["pb_khung1_canon_g7x", "pb_khung1_apple_music", "pb_khung1_imessage", "pb_khung1_kodak_film", "pb_khung1_windows_xp", "pb_khung1_daily_locket", "pb_khung1_game_boy", "pb_khung1_the_doc_than"];
+        var STICKER_IDS = ["pb_khung1_meo_camera", "pb_khung1_kiss_cam", "pb_khung1_truy_na", "pb_khung1_pin_yeu"];
         var MOOD_IDS = ["pb_khung1_dech_quan_tam", "pb_khung1_han_toan", "pb_khung1_kho_do_danh", "pb_khung1_loi_cua_tao_a", "pb_khung1_tuyet_vong", "pb_khung1_uoc_gi_buon_cung_ra_tien", "pb_khung1_xinh_gai_tinh_quai"];
         var cfgM = JSON.parse(obj.entries.camera_filter_config || "{}");
         cfgM.remote_filters = cfgM.remote_filters || [];
