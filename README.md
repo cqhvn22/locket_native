@@ -1,0 +1,21 @@
+# Locket V4 Self-host — bản rút gọn ưu tiên quyền riêng tư
+
+## Phạm vi
+Bản dựng độc lập dựa trên các trường cấu hình Ver4 đọc được tại GitHub ngày 07/12/2026 và hai script Ver1 đã sửa. Không phải bản sao toàn bộ 1.008 dòng Remote Config gốc. Giữ các thiết lập cục bộ cho camera, video, timer, thư viện, chế độ chụp, nhóm, caption chữ/emoji, lịch, và xử lý RevenueCat; các quyền thực tế phụ thuộc ứng dụng và máy chủ chính thức. Không thay quốc gia/múi giờ, không sửa cấu hình lưu trữ ảnh, không mở endpoint AI riêng, không giả lập tạo bộ lọc và không thay response generateCaption. Caption tự tạo bằng AI/tin nóng/trích dẫn động từ Ver4 không được mô phỏng; có nhóm caption tĩnh có thể chỉnh trong js/Locket_Unlocked.js.
+
+Không có URL Rewrite, kết nối HTTP chủ động, ghi bộ nhớ bền vững, hoặc thông báo debug trong ba script runtime. Chỉ thêm MITM cho RevenueCat và Firebase Remote Config (hai dịch vụ dùng chung; không giải mã API ảnh Locket/Firebase Storage bởi module này). Không đảm bảo app hoặc module khác không gửi dữ liệu. Giữ cấu hình chính thức không chỉnh sửa ngoài các trường được liệt kê; các URL chính thức hoặc bên ngoài do app vốn cung cấp không được lọc toàn cục. Không tắt xác minh TLS.
+
+## Đưa lên GitHub
+1. Tạo repo của riêng bạn. Không upload token, capture, ảnh cá nhân hay chứng chỉ CA.
+2. Trên Windows, giải nén ZIP, mở terminal trong thư mục và chạy `python configure.py TEN_GITHUB TEN_REPO main` (hoặc sửa 3 script-path trong LocketV4.sgmodule). Không cần cài thư viện Python.
+3. Upload thư mục js và file LocketV4.sgmodule lên thư mục gốc repository. README, configure.py và test.js chỉ dùng cho quản lý/kiểm thử, không phải runtime. Repo cần cho Shadowrocket truy cập raw. Kiểm tra quyền phân phối trước khi công khai phần mã dựa trên upstream.
+4. Khuyến nghị ghim commit: upload js trước, lấy mã commit đầy đủ, chạy lại `python configure.py TEN_GITHUB TEN_REPO MA_COMMIT`, rồi upload module đã sửa lên main. Script sẽ được tải tại commit cố định. Import https://raw.githubusercontent.com/TEN_GITHUB/TEN_REPO/main/LocketV4.sgmodule hoặc URL module của nhánh bạn chọn. Tránh tự động cập nhật module khi chưa kiểm tra.
+5. Tắt/xóa các module Ver1/3/4 cũ, xóa cache script, xóa cấu hình ứng dụng cũ nếu cần (sao lưu dữ liệu cần thiết trước), khởi động lại. Không có cơ chế xóa dữ liệu persistentStore cũ trong module mới. Có thể cần xóa dữ liệu ứng dụng hoặc cài lại ứng dụng nếu cấu hình Firebase cũ vẫn tồn tại; cân nhắc mất dữ liệu cục bộ trước khi thực hiện.
+6. Đặt routing ở Config, kiểm tra rule REJECT/DIRECT có ưu tiên hơn proxy mặc định. MITM chỉ khi cần, không bật hostname wildcard rộng hơn. Không cần cài CA của người khác.
+7. Capture tên miền (không xuất token hoặc ảnh), thử bằng ảnh không nhạy cảm, kiểm tra không có kết nối thành công tới các host bị chặn. GitHub chỉ dùng để tải code, có thể ghi IP; RevenueCat/Firebase và các nhà cung cấp chính thức vẫn nhận dữ liệu theo chức năng app.
+
+## Kiểm thử
+Chạy `node test.js` với Node.js. Đã chạy thành công 9 kịch bản mô phỏng. Không kiểm thử trên iPhone. Cấu hình chỉ thay đổi khi Firebase trả state UPDATE với entries hợp lệ; nếu NO_CHANGE, không ép cập nhật. Các chức năng phụ thuộc backend không được bảo đảm. Không phải chứng nhận bảo mật.
+
+## Nguồn đối chiếu
+https://github.com/itsduyah/ModuleIOS/tree/main/LocketGoldVer4
