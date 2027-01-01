@@ -1128,13 +1128,26 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
   { id: "pb_khung1_contact_sheet", vi: "Film Contact Sheet", en: "Film Contact Sheet", c1: "#242336", c2: "#685b82" },
   { id: "pb_khung1_li_xi_online", vi: "Lì xì online", en: "Lucky Envelope", c1: "#a91011", c2: "#ffae34" },
   { id: "pb_khung1_de_than_tai", vi: "Dê thần tài", en: "Lucky Goat", c1: "#a91011", c2: "#ffae34" },
-  { id: "pb_khung1_pho_tet", vi: "Phố Tết", en: "Tet Street", c1: "#a91011", c2: "#ffae34" }
+  { id: "pb_khung1_pho_tet", vi: "Phố Tết", en: "Tet Street", c1: "#a91011", c2: "#ffae34" },
+  { id: "pb_khung1_li_xi_do", vi: "Lộc đầu xuân", en: "Spring Fortune", c1: "#8c0615", c2: "#ffe7a2" },
+  { id: "pb_khung1_li_xi_vang", vi: "Vía thần tài", en: "Golden Luck", c1: "#673209", c2: "#ffe398" },
+  { id: "pb_khung1_li_xi_hong", vi: "Lộc tình duyên", en: "Love Fortune", c1: "#8a1b4b", c2: "#ffdfea" },
+  { id: "pb_khung1_li_xi_tim", vi: "Ngôi sao may mắn", en: "Lucky Star", c1: "#321260", c2: "#f1d7ff" },
+  { id: "pb_khung1_que_vu_tru", vi: "Quẻ vũ trụ", en: "Cosmic Oracle", c1: "#1e1b4b", c2: "#fde047" },
+  { id: "pb_khung1_tin_hieu_crush", vi: "Radar tình yêu", en: "Love Radar", c1: "#db2777", c2: "#fbcfe8" },
+  { id: "pb_khung1_the_nhan_vat", vi: "Thẻ nhân vật", en: "Character Roll", c1: "#d97706", c2: "#fef08a" },
+  { id: "pb_khung1_ve_di_tron", vi: "Vé đi trốn", en: "Mystery Ticket", c1: "#1d4ed8", c2: "#bae6fd" },
+  { id: "pb_khung1_object_scan", vi: "Nhận diện vật thể", en: "Object Detection", c1: "#0f172a", c2: "#22d3ee" },
+  { id: "pb_khung1_ocr_scan", vi: "Đọc chữ · OCR", en: "Text Scanner", c1: "#0f172a", c2: "#facc15" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
-        var MY_VER = 5;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
+        var MY_VER = 6;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
         var SEC_VI = "Photobooth & Khung ảnh (beta)", SEC_EN = "Photobooth & Frame (beta)";
 
         var GROUPS = [
+            { vi: "Lì xì hội bạn 🧧", en: "Lucky Red Envelopes", match: function (id) { return LUCKY_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
+            { vi: "Bốc thăm ngẫu nhiên 🎲", en: "Random Draw", match: function (id) { return RANDOM_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
+            { vi: "AI Vision ⚡", en: "AI Vision", match: function (id) { return AI_VISION_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "Tết & Năm Mới 2027 🧧", en: "Tet & New Year 2027", match: function (id) { return TET_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "Khung ảnh sáng tạo 📸", en: "Creative Frames", match: function (id) { return CREATIVE_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "Sticker & Meme 😹", en: "Stickers & Memes", match: function (id) { return STICKER_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
@@ -1143,6 +1156,9 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             { vi: "Khung Viền Hot Trend 🖼", en: "Hot Trend Frames", match: function (id) { return id.indexOf("pb_khung1") === 0; } },
             { vi: "Trend Hot 🔥", en: "Hot Trends", match: function (id) { return id.indexOf("trend_") === 0; } }
         ];
+        var LUCKY_IDS = ["pb_khung1_li_xi_do", "pb_khung1_li_xi_vang", "pb_khung1_li_xi_hong", "pb_khung1_li_xi_tim"];
+        var RANDOM_IDS = ["pb_khung1_que_vu_tru", "pb_khung1_tin_hieu_crush", "pb_khung1_the_nhan_vat", "pb_khung1_ve_di_tron"];
+        var AI_VISION_IDS = ["pb_khung1_object_scan", "pb_khung1_ocr_scan"];
         var TET_IDS = ["pb_khung1_tet_dinh_mui_2027", "pb_khung1_tet_2027", "pb_khung1_nam_moi_2027", "pb_khung1_happy_new_year_2027", "pb_khung1_li_xi_online", "pb_khung1_de_than_tai", "pb_khung1_pho_tet"];
         var CREATIVE_IDS = ["pb_khung1_canon_g7x", "pb_khung1_apple_music", "pb_khung1_imessage", "pb_khung1_kodak_film", "pb_khung1_windows_xp", "pb_khung1_daily_locket", "pb_khung1_game_boy", "pb_khung1_the_doc_than", "pb_khung1_lock_screen", "pb_khung1_handycam", "pb_khung1_cd_player", "pb_khung1_instax", "pb_khung1_gta_loading", "pb_khung1_color_palette", "pb_khung1_puzzle", "pb_khung1_triple_exposure", "pb_khung1_contact_sheet"];
         var STICKER_IDS = ["pb_khung1_meo_camera", "pb_khung1_kiss_cam", "pb_khung1_truy_na", "pb_khung1_pin_yeu", "pb_khung1_chatgpt", "pb_khung1_vtv_news"];
