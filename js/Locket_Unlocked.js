@@ -1114,10 +1114,24 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
   { id: "pb_khung1_meo_camera", vi: "Mèo camera", en: "Kitten Cam", c1: "#aa6241", c2: "#27232f" },
   { id: "pb_khung1_kiss_cam", vi: "Kiss Cam", en: "Kiss Cam", c1: "#f53f65", c2: "#27232f" },
   { id: "pb_khung1_truy_na", vi: "Truy nã", en: "Wanted", c1: "#6f3b21", c2: "#27232f" },
-  { id: "pb_khung1_pin_yeu", vi: "Pin yếu", en: "Low Battery", c1: "#3f5167", c2: "#27232f" }
+  { id: "pb_khung1_pin_yeu", vi: "Pin yếu", en: "Low Battery", c1: "#3f5167", c2: "#27232f" },
+  { id: "pb_khung1_lock_screen", vi: "iPhone Lock Screen", en: "iPhone Lock Screen", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_handycam", vi: "Sony Handycam", en: "Sony Handycam", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_cd_player", vi: "CD Player", en: "CD Player", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_instax", vi: "Fujifilm Instax", en: "Fujifilm Instax", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_gta_loading", vi: "GTA Loading", en: "GTA Loading", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_chatgpt", vi: "ChatGPT phân tích", en: "ChatGPT Review", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_vtv_news", vi: "VTV Breaking News", en: "VTV Breaking News", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_color_palette", vi: "Color Palette", en: "Color Palette", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_puzzle", vi: "Puzzle", en: "Puzzle", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_triple_exposure", vi: "Triple Exposure", en: "Triple Exposure", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_contact_sheet", vi: "Film Contact Sheet", en: "Film Contact Sheet", c1: "#242336", c2: "#685b82" },
+  { id: "pb_khung1_li_xi_online", vi: "Lì xì online", en: "Lucky Envelope", c1: "#a91011", c2: "#ffae34" },
+  { id: "pb_khung1_de_than_tai", vi: "Dê thần tài", en: "Lucky Goat", c1: "#a91011", c2: "#ffae34" },
+  { id: "pb_khung1_pho_tet", vi: "Phố Tết", en: "Tet Street", c1: "#a91011", c2: "#ffae34" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
-        var MY_VER = 4;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
+        var MY_VER = 5;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
         var SEC_VI = "Photobooth & Khung ảnh (beta)", SEC_EN = "Photobooth & Frame (beta)";
 
         var GROUPS = [
@@ -1129,9 +1143,9 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             { vi: "Khung Viền Hot Trend 🖼", en: "Hot Trend Frames", match: function (id) { return id.indexOf("pb_khung1") === 0; } },
             { vi: "Trend Hot 🔥", en: "Hot Trends", match: function (id) { return id.indexOf("trend_") === 0; } }
         ];
-        var TET_IDS = ["pb_khung1_tet_dinh_mui_2027", "pb_khung1_tet_2027", "pb_khung1_nam_moi_2027", "pb_khung1_happy_new_year_2027"];
-        var CREATIVE_IDS = ["pb_khung1_canon_g7x", "pb_khung1_apple_music", "pb_khung1_imessage", "pb_khung1_kodak_film", "pb_khung1_windows_xp", "pb_khung1_daily_locket", "pb_khung1_game_boy", "pb_khung1_the_doc_than"];
-        var STICKER_IDS = ["pb_khung1_meo_camera", "pb_khung1_kiss_cam", "pb_khung1_truy_na", "pb_khung1_pin_yeu"];
+        var TET_IDS = ["pb_khung1_tet_dinh_mui_2027", "pb_khung1_tet_2027", "pb_khung1_nam_moi_2027", "pb_khung1_happy_new_year_2027", "pb_khung1_li_xi_online", "pb_khung1_de_than_tai", "pb_khung1_pho_tet"];
+        var CREATIVE_IDS = ["pb_khung1_canon_g7x", "pb_khung1_apple_music", "pb_khung1_imessage", "pb_khung1_kodak_film", "pb_khung1_windows_xp", "pb_khung1_daily_locket", "pb_khung1_game_boy", "pb_khung1_the_doc_than", "pb_khung1_lock_screen", "pb_khung1_handycam", "pb_khung1_cd_player", "pb_khung1_instax", "pb_khung1_gta_loading", "pb_khung1_color_palette", "pb_khung1_puzzle", "pb_khung1_triple_exposure", "pb_khung1_contact_sheet"];
+        var STICKER_IDS = ["pb_khung1_meo_camera", "pb_khung1_kiss_cam", "pb_khung1_truy_na", "pb_khung1_pin_yeu", "pb_khung1_chatgpt", "pb_khung1_vtv_news"];
         var MOOD_IDS = ["pb_khung1_dech_quan_tam", "pb_khung1_han_toan", "pb_khung1_kho_do_danh", "pb_khung1_loi_cua_tao_a", "pb_khung1_tuyet_vong", "pb_khung1_uoc_gi_buon_cung_ra_tien", "pb_khung1_xinh_gai_tinh_quai"];
         var cfgM = JSON.parse(obj.entries.camera_filter_config || "{}");
         cfgM.remote_filters = cfgM.remote_filters || [];
