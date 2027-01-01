@@ -1138,13 +1138,24 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
   { id: "pb_khung1_the_nhan_vat", vi: "Thẻ nhân vật", en: "Character Roll", c1: "#d97706", c2: "#fef08a" },
   { id: "pb_khung1_ve_di_tron", vi: "Vé đi trốn", en: "Mystery Ticket", c1: "#1d4ed8", c2: "#bae6fd" },
   { id: "pb_khung1_object_scan", vi: "Nhận diện vật thể", en: "Object Detection", c1: "#0f172a", c2: "#22d3ee" },
-  { id: "pb_khung1_ocr_scan", vi: "Đọc chữ · OCR", en: "Text Scanner", c1: "#0f172a", c2: "#facc15" }
+  { id: "pb_khung1_ocr_scan", vi: "Đọc chữ · OCR", en: "Text Scanner", c1: "#0f172a", c2: "#facc15" },
+  { id: "pb_khung1_depth_camera", vi: "Depth Camera", en: "Depth Camera", c1: "#172558", c2: "#ffac46" },
+  { id: "pb_khung1_ascii_camera", vi: "ASCII Camera", en: "ASCII Camera", c1: "#0b0b22", c2: "#a6faff" },
+  { id: "pb_khung1_matrix_reality", vi: "Matrix Reality", en: "Matrix Reality", c1: "#04201b", c2: "#47ffc0" },
+  { id: "pb_khung1_ai_sticker_bomb", vi: "AI Sticker Bomb", en: "AI Sticker Bomb", c1: "#ff62a1", c2: "#ffdb4e" },
+  { id: "pb_khung1_cong_khong_gian", vi: "Cổng không gian", en: "Space Portal", c1: "#30135d", c2: "#be83ff" },
+  { id: "pb_khung1_the_gioi_ti_hon", vi: "Thế giới tí hon", en: "Tiny World", c1: "#a83e6c", c2: "#ffdf90" },
+  { id: "pb_khung1_phan_than_chi_thuat", vi: "Phân thân chi thuật", en: "Shadow Clones", c1: "#3b1639", c2: "#36f9ed" },
+  { id: "pb_khung1_nguoi_khong_lo", vi: "Người khổng lồ", en: "Giant City", c1: "#251d42", c2: "#ff9077" },
+  { id: "pb_khung1_mua_tien", vi: "Mưa tiền", en: "Money Rain", c1: "#0a614f", c2: "#b8fd84" },
+  { id: "pb_khung1_hao_quang", vi: "Hào quang nhân vật chính", en: "Main Character Aura", c1: "#a14016", c2: "#ffef91" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
-        var MY_VER = 6;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
+        var MY_VER = 7;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
         var SEC_VI = "Photobooth & Khung ảnh (beta)", SEC_EN = "Photobooth & Frame (beta)";
 
         var GROUPS = [
+            { vi: "Hiệu ứng ảnh ✨", en: "Scene Effects", match: function (id) { return SCENE_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "Lì xì hội bạn 🧧", en: "Lucky Red Envelopes", match: function (id) { return LUCKY_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "Bốc thăm ngẫu nhiên 🎲", en: "Random Draw", match: function (id) { return RANDOM_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "AI Vision ⚡", en: "AI Vision", match: function (id) { return AI_VISION_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
@@ -1156,6 +1167,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             { vi: "Khung Viền Hot Trend 🖼", en: "Hot Trend Frames", match: function (id) { return id.indexOf("pb_khung1") === 0; } },
             { vi: "Trend Hot 🔥", en: "Hot Trends", match: function (id) { return id.indexOf("trend_") === 0; } }
         ];
+        var SCENE_IDS = ["pb_khung1_depth_camera", "pb_khung1_ascii_camera", "pb_khung1_matrix_reality", "pb_khung1_ai_sticker_bomb", "pb_khung1_cong_khong_gian", "pb_khung1_the_gioi_ti_hon", "pb_khung1_phan_than_chi_thuat", "pb_khung1_nguoi_khong_lo", "pb_khung1_mua_tien", "pb_khung1_hao_quang"];
         var LUCKY_IDS = ["pb_khung1_li_xi_do", "pb_khung1_li_xi_vang", "pb_khung1_li_xi_hong", "pb_khung1_li_xi_tim"];
         var RANDOM_IDS = ["pb_khung1_que_vu_tru", "pb_khung1_tin_hieu_crush", "pb_khung1_the_nhan_vat", "pb_khung1_ve_di_tron"];
         var AI_VISION_IDS = ["pb_khung1_object_scan", "pb_khung1_ocr_scan"];
