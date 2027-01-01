@@ -1148,13 +1148,23 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
   { id: "pb_khung1_phan_than_chi_thuat", vi: "Phân thân chi thuật", en: "Shadow Clones", c1: "#3b1639", c2: "#36f9ed" },
   { id: "pb_khung1_nguoi_khong_lo", vi: "Người khổng lồ", en: "Giant City", c1: "#251d42", c2: "#ff9077" },
   { id: "pb_khung1_mua_tien", vi: "Mưa tiền", en: "Money Rain", c1: "#0a614f", c2: "#b8fd84" },
-  { id: "pb_khung1_hao_quang", vi: "Hào quang nhân vật chính", en: "Main Character Aura", c1: "#a14016", c2: "#ffef91" }
+  { id: "pb_khung1_hao_quang", vi: "Hào quang nhân vật chính", en: "Main Character Aura", c1: "#a14016", c2: "#ffef91" },
+  { id: "pb_khung1_strange_portal", vi: "Doctor Strange Portal", en: "Doctor Strange Portal", c1: "#361947", c2: "#ffb443" },
+  { id: "pb_khung1_strange_magic", vi: "Doctor Strange Magic", en: "Doctor Strange Magic", c1: "#38101e", c2: "#ffb632" },
+  { id: "pb_khung1_iron_man_hud", vi: "Iron Man HUD", en: "Iron Man HUD", c1: "#052d49", c2: "#7ffaff" },
+  { id: "pb_khung1_repulsor", vi: "Iron Man Repulsor", en: "Iron Man Repulsor", c1: "#09234c", c2: "#69cbff" },
+  { id: "pb_khung1_thor_lightning", vi: "Thor Lightning", en: "Thor Lightning", c1: "#081733", c2: "#5dbbff" },
+  { id: "pb_khung1_scarlet_witch", vi: "Scarlet Witch", en: "Scarlet Witch", c1: "#46001a", c2: "#ff355b" },
+  { id: "pb_khung1_thanos_snap", vi: "Thanos Snap", en: "Thanos Snap", c1: "#322532", c2: "#ffbc76" },
+  { id: "pb_khung1_laser_eyes", vi: "Superman Laser Eyes", en: "Superman Laser Eyes", c1: "#380915", c2: "#ff143d" },
+  { id: "pb_khung1_the_flash", vi: "The Flash", en: "The Flash", c1: "#47070a", c2: "#ff8b00" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
-        var MY_VER = 7;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
+        var MY_VER = 8;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
         var SEC_VI = "Photobooth & Khung ảnh (beta)", SEC_EN = "Photobooth & Frame (beta)";
 
         var GROUPS = [
+            { vi: "Siêu năng lực ⚡", en: "Superpowers", match: function (id) { return POWER_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "Hiệu ứng ảnh ✨", en: "Scene Effects", match: function (id) { return SCENE_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "Lì xì hội bạn 🧧", en: "Lucky Red Envelopes", match: function (id) { return LUCKY_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
             { vi: "Bốc thăm ngẫu nhiên 🎲", en: "Random Draw", match: function (id) { return RANDOM_IDS.indexOf(id.replace(/_icon$/, "")) >= 0; } },
@@ -1167,6 +1177,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             { vi: "Khung Viền Hot Trend 🖼", en: "Hot Trend Frames", match: function (id) { return id.indexOf("pb_khung1") === 0; } },
             { vi: "Trend Hot 🔥", en: "Hot Trends", match: function (id) { return id.indexOf("trend_") === 0; } }
         ];
+        var POWER_IDS = ["pb_khung1_strange_portal", "pb_khung1_strange_magic", "pb_khung1_iron_man_hud", "pb_khung1_repulsor", "pb_khung1_thor_lightning", "pb_khung1_scarlet_witch", "pb_khung1_thanos_snap", "pb_khung1_laser_eyes", "pb_khung1_the_flash"];
         var SCENE_IDS = ["pb_khung1_depth_camera", "pb_khung1_ascii_camera", "pb_khung1_matrix_reality", "pb_khung1_ai_sticker_bomb", "pb_khung1_cong_khong_gian", "pb_khung1_the_gioi_ti_hon", "pb_khung1_phan_than_chi_thuat", "pb_khung1_nguoi_khong_lo", "pb_khung1_mua_tien", "pb_khung1_hao_quang"];
         var LUCKY_IDS = ["pb_khung1_li_xi_do", "pb_khung1_li_xi_vang", "pb_khung1_li_xi_hong", "pb_khung1_li_xi_tim"];
         var RANDOM_IDS = ["pb_khung1_que_vu_tru", "pb_khung1_tin_hieu_crush", "pb_khung1_the_nhan_vat", "pb_khung1_ve_di_tron"];
